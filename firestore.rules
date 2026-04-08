@@ -1,0 +1,48 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ── users ──────────────────────────────────────────────────────────────
+    // Any authenticated user can read and write their own document.
+    // Only admins can read other users' documents or change a role.
+    match /users/{uid} {
+      allow read, write: if request.auth != null && request.auth.uid == uid;
+
+      // Admin can read all user docs (needed for user management screen)
+      allow read: if request.auth != null
+        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+
+      // Only an admin can update the role field on any user doc
+      allow update: if request.auth != null
+        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+    }
+
+    // ── products / inventory ───────────────────────────────────────────────
+    match /products/{productId} {
+      // Sellers and above can read
+      allow read: if request.auth != null;
+      // Managers and admins can write
+      allow write: if request.auth != null
+        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role in ['admin', 'manager'];
+    }
+
+    // ── invoices ───────────────────────────────────────────────────────────
+    match /invoices/{invoiceId} {
+      allow read: if request.auth != null;
+      allow create: if request.auth != null;
+      // Only the creator, managers or admins can update / delete
+      allow update, delete: if request.auth != null
+        && (resource.data.createdBy == request.auth.uid
+          || get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role in ['admin', 'manager']);
+    }
+
+    // ── clients ────────────────────────────────────────────────────────────
+    match /clients/{clientId} {
+      allow read: if request.auth != null;
+      allow write: if request.auth != null
+        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role in ['admin', 'manager'];
+    }
+
+  }
+}

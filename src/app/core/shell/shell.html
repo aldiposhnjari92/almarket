@@ -1,0 +1,37 @@
+<!-- Skip-to-content for keyboard/screen-reader users -->
+<a
+  href="#main-content"
+  class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-primary focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-primary-contrast focus:shadow-lg focus:outline-none"
+>
+  Skip to main content
+</a>
+
+<div class="flex h-screen overflow-hidden bg-surface-ground">
+  <!-- Mobile backdrop -->
+  @if (sidebarOpen()) {
+    <div
+      class="fixed inset-0 z-30 bg-black/40 lg:hidden"
+      (click)="sidebarOpen.set(false)"
+      aria-hidden="true"
+    ></div>
+  }
+
+  <!-- Sidebar -->
+  <app-sidebar [open]="sidebarOpen()" (close)="sidebarOpen.set(false)" />
+
+  <!-- Main column: navbar + page content -->
+  <div class="flex flex-1 flex-col overflow-hidden min-w-0">
+    <app-navbar
+      [sidebarOpen]="sidebarOpen()"
+      (sidebarToggle)="sidebarOpen.update(v => !v)"
+    />
+
+    <main
+      id="main-content"
+      class="flex-1 overflow-auto p-6"
+      tabindex="-1"
+    >
+      <router-outlet />
+    </main>
+  </div>
+</div>

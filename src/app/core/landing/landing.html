@@ -1,0 +1,499 @@
+<div class="min-h-screen flex flex-col bg-white scroll-smooth">
+
+  <!-- ══════════════════════════════════════════════════════ NAVBAR -->
+  <header class="sticky top-0 z-50 bg-white/80 backdrop-blur-lg border-b border-surface-border">
+    <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between gap-8">
+
+      <!-- Brand -->
+      <a routerLink="/" class="flex items-center gap-2.5 shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded">
+        <div class="w-8 h-8 rounded-lg bg-primary flex items-center justify-center" aria-hidden="true">
+          <svg class="w-4 h-4 text-white" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M3 3h18a1 1 0 011 1v16a1 1 0 01-1 1H3a1 1 0 01-1-1V4a1 1 0 011-1zm9 12l6-6H6l6 6z"/>
+          </svg>
+        </div>
+        <span class="font-bold text-lg text-surface-900 tracking-tight">AlMarket</span>
+      </a>
+
+      <!-- Nav links (desktop) -->
+      <nav class="hidden md:flex items-center gap-6" aria-label="Main">
+        <a href="#features" class="text-sm text-surface-500 hover:text-surface-900 transition-colors">Features</a>
+        <a href="#how-it-works" class="text-sm text-surface-500 hover:text-surface-900 transition-colors">How it works</a>
+        <a href="#pricing" class="text-sm text-surface-500 hover:text-surface-900 transition-colors">Pricing</a>
+        <a href="#faq" class="text-sm text-surface-500 hover:text-surface-900 transition-colors">FAQ</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        @if (authService.isAuthenticated()) {
+          <a pButton routerLink="/dashboard" label="Go to Dashboard" size="small"></a>
+        } @else {
+          <a pButton routerLink="/login" label="Sign in" severity="secondary" [outlined]="true" size="small"></a>
+          <a pButton routerLink="/login" label="Get started" size="small" class="hidden sm:inline-flex"></a>
+        }
+      </div>
+
+    </div>
+  </header>
+
+  <!-- ══════════════════════════════════════════════════════ HERO -->
+  <section class="relative overflow-hidden bg-gradient-to-br from-slate-950 via-blue-950 to-slate-900 pt-20 pb-28">
+
+    <!-- Glow blobs -->
+    <div class="absolute inset-0 pointer-events-none" aria-hidden="true">
+      <div class="absolute top-0 right-0 w-[600px] h-[600px] bg-primary/20 rounded-full blur-[120px] -translate-y-1/2 translate-x-1/3"></div>
+      <div class="absolute bottom-0 left-0 w-[400px] h-[400px] bg-blue-400/10 rounded-full blur-[100px] translate-y-1/2 -translate-x-1/4"></div>
+      <!-- Grid dots -->
+      <div class="absolute top-10 right-16 grid grid-cols-8 gap-3 opacity-[0.15]">
+        @for (d of dots; track $index) {
+          <span class="w-1 h-1 rounded-full bg-white block"></span>
+        }
+      </div>
+      <div class="absolute bottom-12 left-16 grid grid-cols-8 gap-3 opacity-[0.08]">
+        @for (d of dots; track $index) {
+          <span class="w-1 h-1 rounded-full bg-white block"></span>
+        }
+      </div>
+    </div>
+
+    <div class="relative max-w-6xl mx-auto px-6 grid lg:grid-cols-2 gap-16 items-center">
+
+      <!-- Copy -->
+      <div class="flex flex-col gap-8">
+        <div class="inline-flex items-center gap-2 bg-primary/15 border border-primary/25 rounded-full px-4 py-1.5 w-fit">
+          <span class="w-2 h-2 rounded-full bg-primary animate-pulse" aria-hidden="true"></span>
+          <span class="text-sm text-blue-300 font-medium">Built for the Algerian market</span>
+        </div>
+
+        <div>
+          <h1 class="text-5xl lg:text-[3.5rem] font-extrabold text-white leading-[1.1] tracking-tight">
+            Inventory &amp; sales,<br/>
+            <span class="bg-gradient-to-r from-blue-400 to-blue-200 bg-clip-text text-transparent">
+              finally simple.
+            </span>
+          </h1>
+          <p class="mt-5 text-lg text-slate-400 max-w-md leading-relaxed">
+            AlMarket brings your products, invoices and team together in one clean platform. Less spreadsheets, more selling.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap gap-3">
+          @if (authService.isAuthenticated()) {
+            <a pButton routerLink="/dashboard" label="Go to Dashboard →" size="large"></a>
+            <a pButton href="#how-it-works" label="Learn more" severity="secondary" [outlined]="true" size="large"></a>
+          } @else {
+            <a pButton routerLink="/login" label="Start for free →" size="large"></a>
+            <a pButton href="#how-it-works" label="See how it works" severity="secondary" [outlined]="true" size="large"></a>
+          }
+        </div>
+
+        <!-- Stats -->
+        <div class="flex flex-wrap gap-8 pt-5 border-t border-white/10">
+          @for (stat of stats; track stat.label) {
+            <div>
+              <p class="text-2xl font-bold text-white">{{ stat.value }}</p>
+              <p class="text-xs text-slate-400 mt-0.5">{{ stat.label }}</p>
+            </div>
+          }
+        </div>
+      </div>
+
+      <!-- Dashboard mockup -->
+      <div class="hidden lg:block">
+        <div class="relative">
+          <!-- Main card -->
+          <div class="bg-white rounded-2xl shadow-2xl p-6">
+            <div class="flex items-center justify-between mb-5">
+              <div>
+                <p class="text-xs font-medium text-surface-400 mb-1">Monthly Revenue</p>
+                <p class="text-2xl font-bold text-surface-900">DA 824,000</p>
+              </div>
+              <span class="flex items-center gap-1.5 bg-emerald-50 text-emerald-600 text-xs font-bold rounded-full px-3 py-1">
+                <svg class="w-3 h-3" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                  <path fill-rule="evenodd" d="M5.293 9.707a1 1 0 010-1.414l4-4a1 1 0 011.414 0l4 4a1 1 0 01-1.414 1.414L11 7.414V15a1 1 0 11-2 0V7.414L6.707 9.707a1 1 0 01-1.414 0z" clip-rule="evenodd"/>
+                </svg>
+                +18.4%
+              </span>
+            </div>
+            <!-- Bars -->
+            <div class="flex items-end gap-2 h-20" aria-hidden="true">
+              @for (bar of chartBars; track $index) {
+                <div
+                  class="flex-1 rounded-t transition-all duration-300"
+                  [style.height.%]="bar.h"
+                  [class]="bar.active ? 'bg-primary' : 'bg-slate-100'"
+                ></div>
+              }
+            </div>
+            <div class="flex justify-between mt-2 text-[10px] text-surface-300 font-medium">
+              <span>Oct</span><span>Nov</span><span>Dec</span><span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span>
+            </div>
+          </div>
+
+          <!-- Floating: invoice paid -->
+          <div class="absolute -bottom-5 -left-6 bg-white rounded-xl shadow-xl px-4 py-3 flex items-center gap-3 w-56">
+            <div class="w-9 h-9 rounded-full bg-emerald-100 flex items-center justify-center shrink-0" aria-hidden="true">
+              <svg class="w-4 h-4 text-emerald-600" viewBox="0 0 20 20" fill="currentColor">
+                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+              </svg>
+            </div>
+            <div class="min-w-0">
+              <p class="text-xs font-semibold text-surface-800">Invoice #0041 paid</p>
+              <p class="text-xs text-emerald-500 font-medium">+DA 142,500</p>
+            </div>
+          </div>
+
+          <!-- Floating: stock alert -->
+          <div class="absolute -top-5 -right-4 bg-white rounded-xl shadow-xl px-4 py-3 flex items-center gap-3 w-52">
+            <div class="w-9 h-9 rounded-full bg-amber-100 flex items-center justify-center shrink-0" aria-hidden="true">
+              <svg class="w-4 h-4 text-amber-500" viewBox="0 0 20 20" fill="currentColor">
+                <path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/>
+              </svg>
+            </div>
+            <div class="min-w-0">
+              <p class="text-xs font-semibold text-surface-800">Low stock</p>
+              <p class="text-xs text-amber-500 font-medium">3 items below limit</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════ LOGOS / TRUST BAR -->
+  <div class="bg-slate-50 border-y border-surface-border py-6">
+    <div class="max-w-4xl mx-auto px-6 text-center">
+      <p class="text-xs font-semibold text-surface-400 uppercase tracking-widest mb-5">Trusted by businesses using</p>
+      <div class="flex flex-wrap items-center justify-center gap-8 text-surface-300 text-sm font-semibold" aria-hidden="true">
+        <span class="flex items-center gap-2">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+          Google Auth
+        </span>
+        <span class="flex items-center gap-2">
+          <svg class="w-5 h-5 text-amber-500" viewBox="0 0 24 24" fill="currentColor"><path d="M3.89 15.672L6.255.461A.542.542 0 017.27.288l2.543 4.836 2.513-4.665a.544.544 0 01.945.019L22.298 22.5H1.702z"/></svg>
+          Firebase
+        </span>
+        <span>Angular 21</span>
+        <span>Tailwind CSS</span>
+        <span>PrimeNG</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════ HOW IT WORKS -->
+  <section id="how-it-works" class="py-24 bg-white" aria-labelledby="how-heading">
+    <div class="max-w-5xl mx-auto px-6">
+      <div class="text-center mb-16">
+        <span class="text-xs font-bold text-primary uppercase tracking-widest">Simple process</span>
+        <h2 id="how-heading" class="mt-3 text-3xl lg:text-4xl font-bold text-surface-900">Up and running in minutes</h2>
+        <p class="mt-3 text-surface-500 max-w-sm mx-auto">Three steps is all it takes to take control of your business.</p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-8 relative">
+        <!-- Connector line (desktop) -->
+        <div class="hidden md:block absolute top-10 left-1/6 right-1/6 h-px bg-gradient-to-r from-transparent via-surface-200 to-transparent" aria-hidden="true"></div>
+
+        @for (step of steps; track step.number) {
+          <div class="flex flex-col items-center text-center gap-4">
+            <div
+              class="w-20 h-20 rounded-2xl flex items-center justify-center text-2xl font-black shadow-sm relative z-10"
+              [class]="step.bg + ' ' + step.color"
+            >
+              {{ step.number }}
+            </div>
+            <div>
+              <h3 class="font-bold text-surface-900 text-lg">{{ step.title }}</h3>
+              <p class="text-sm text-surface-500 mt-2 leading-relaxed">{{ step.description }}</p>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════ FEATURES -->
+  <section id="features" class="py-24 bg-slate-50" aria-labelledby="features-heading">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="text-center mb-16">
+        <span class="text-xs font-bold text-primary uppercase tracking-widest">Features</span>
+        <h2 id="features-heading" class="mt-3 text-3xl lg:text-4xl font-bold text-surface-900">Everything your business needs</h2>
+        <p class="mt-3 text-surface-500 max-w-md mx-auto">From the warehouse shelf to the final invoice — AlMarket covers every step.</p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        @for (f of features; track f.title) {
+          <div class="group bg-white rounded-2xl p-6 border border-surface-border shadow-sm hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200">
+            <div class="flex items-start justify-between mb-4">
+              <div
+                class="w-11 h-11 rounded-xl flex items-center justify-center"
+                [class]="f.iconBg"
+                aria-hidden="true"
+              >
+                <svg class="w-5 h-5" [class]="f.iconColor" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path stroke-linecap="round" stroke-linejoin="round" [attr.d]="f.iconPath" />
+                </svg>
+              </div>
+              <span class="text-[11px] font-semibold rounded-full px-2.5 py-0.5" [class]="f.badgeBg">{{ f.badge }}</span>
+            </div>
+            <h3 class="font-bold text-surface-900 mb-2">{{ f.title }}</h3>
+            <p class="text-sm text-surface-500 leading-relaxed">{{ f.description }}</p>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════ PRICING -->
+  <section id="pricing" class="py-24 bg-white" aria-labelledby="pricing-heading">
+    <div class="max-w-5xl mx-auto px-6">
+      <div class="text-center mb-12">
+        <span class="text-xs font-bold text-primary uppercase tracking-widest">Pricing</span>
+        <h2 id="pricing-heading" class="mt-3 text-3xl lg:text-4xl font-bold text-surface-900">Simple, transparent pricing</h2>
+        <p class="mt-3 text-surface-500">Start free. Upgrade when you're ready. No surprises.</p>
+
+        <!-- Billing toggle -->
+        <div class="inline-flex items-center gap-3 mt-8 bg-slate-100 rounded-full p-1" role="group" aria-label="Billing period">
+          <button
+            type="button"
+            (click)="annual.set(false)"
+            [class]="!annual() ? 'bg-white shadow text-surface-900 font-semibold' : 'text-surface-500'"
+            class="rounded-full px-5 py-2 text-sm transition-all"
+          >
+            Monthly
+          </button>
+          <button
+            type="button"
+            (click)="annual.set(true)"
+            [class]="annual() ? 'bg-white shadow text-surface-900 font-semibold' : 'text-surface-500'"
+            class="rounded-full px-5 py-2 text-sm transition-all flex items-center gap-2"
+          >
+            Annual
+            <span class="bg-emerald-100 text-emerald-700 text-[10px] font-bold px-2 py-0.5 rounded-full">−28%</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6 items-stretch">
+        @for (plan of plans; track plan.name) {
+          <div
+            class="rounded-2xl p-7 flex flex-col gap-6 relative"
+            [class]="plan.highlight
+              ? 'bg-slate-900 text-white shadow-2xl scale-[1.03] border-0'
+              : 'bg-white border border-surface-border shadow-sm'"
+          >
+            <!-- Popular badge -->
+            @if (plan.badge) {
+              <div class="absolute -top-3.5 left-1/2 -translate-x-1/2">
+                <span class="bg-primary text-white text-xs font-bold px-4 py-1.5 rounded-full shadow-lg">
+                  {{ plan.badge }}
+                </span>
+              </div>
+            }
+
+            <!-- Plan header -->
+            <div>
+              <h3
+                class="text-lg font-bold"
+                [class]="plan.highlight ? 'text-white' : 'text-surface-900'"
+              >{{ plan.name }}</h3>
+              <p
+                class="text-sm mt-1"
+                [class]="plan.highlight ? 'text-slate-400' : 'text-surface-500'"
+              >{{ plan.description }}</p>
+            </div>
+
+            <!-- Price -->
+            <div>
+              <div class="flex items-end gap-1">
+                <span
+                  class="text-4xl font-extrabold tracking-tight"
+                  [class]="plan.highlight ? 'text-white' : 'text-surface-900'"
+                >
+                  {{ displayPrice()(plan) }}
+                </span>
+                @if (pricePeriod()(plan)) {
+                  <span
+                    class="text-sm pb-1.5"
+                    [class]="plan.highlight ? 'text-slate-400' : 'text-surface-400'"
+                  >
+                    {{ pricePeriod()(plan) }}
+                  </span>
+                }
+              </div>
+              @if (plan.monthlyPrice !== null && plan.monthlyPrice > 0 && annual()) {
+                <p class="text-xs mt-1" [class]="plan.highlight ? 'text-slate-500' : 'text-surface-400'">
+                  Billed annually · saves DA {{ (plan.monthlyPrice * 12 - plan.annualPrice!).toLocaleString() }}
+                </p>
+              }
+            </div>
+
+            <!-- CTA -->
+            @if (authService.isAuthenticated()) {
+              <a
+                pButton
+                routerLink="/dashboard"
+                label="Go to Dashboard"
+                [severity]="plan.highlight ? 'contrast' : 'primary'"
+                [outlined]="!plan.highlight"
+                class="w-full justify-center"
+              ></a>
+            } @else {
+              <a
+                pButton
+                [routerLink]="plan.ctaLink"
+                [label]="plan.cta"
+                [severity]="plan.highlight ? 'contrast' : 'primary'"
+                [outlined]="!plan.highlight"
+                class="w-full justify-center"
+              ></a>
+            }
+
+            <!-- Feature list -->
+            <ul class="flex flex-col gap-2.5 text-sm flex-1">
+              @for (feat of plan.features; track feat) {
+                <li class="flex items-start gap-2.5">
+                  <svg
+                    class="w-4 h-4 mt-0.5 shrink-0"
+                    [class]="plan.highlight ? 'text-blue-400' : 'text-emerald-500'"
+                    viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"
+                  >
+                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                  </svg>
+                  <span [class]="plan.highlight ? 'text-slate-300' : 'text-surface-600'">{{ feat }}</span>
+                </li>
+              }
+              @for (feat of plan.missing; track feat) {
+                <li class="flex items-start gap-2.5 opacity-40">
+                  <svg class="w-4 h-4 mt-0.5 shrink-0 text-surface-400" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                    <path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"/>
+                  </svg>
+                  <span class="text-surface-400">{{ feat }}</span>
+                </li>
+              }
+            </ul>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════ FAQ -->
+  <section id="faq" class="py-24 bg-slate-50" aria-labelledby="faq-heading">
+    <div class="max-w-2xl mx-auto px-6">
+      <div class="text-center mb-12">
+        <span class="text-xs font-bold text-primary uppercase tracking-widest">FAQ</span>
+        <h2 id="faq-heading" class="mt-3 text-3xl font-bold text-surface-900">Common questions</h2>
+      </div>
+
+      <div class="flex flex-col divide-y divide-surface-border border border-surface-border rounded-2xl overflow-hidden bg-white shadow-sm">
+        @for (item of faqs; track item.q; let i = $index) {
+          <div>
+            <button
+              type="button"
+              class="w-full flex items-center justify-between gap-4 px-6 py-5 text-left hover:bg-slate-50 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-inset"
+              (click)="toggleFaq(i)"
+              [attr.aria-expanded]="openFaq() === i"
+            >
+              <span class="font-semibold text-surface-900 text-sm">{{ item.q }}</span>
+              <svg
+                class="w-4 h-4 text-surface-400 shrink-0 transition-transform duration-200"
+                [class]="openFaq() === i ? 'rotate-180' : ''"
+                viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"
+              >
+                <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"/>
+              </svg>
+            </button>
+            @if (openFaq() === i) {
+              <div class="px-6 pb-5">
+                <p class="text-sm text-surface-500 leading-relaxed">{{ item.a }}</p>
+              </div>
+            }
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════ CTA BANNER -->
+  <section class="relative overflow-hidden bg-gradient-to-br from-blue-600 to-blue-800 py-20" aria-labelledby="cta-heading">
+    <div class="absolute inset-0 pointer-events-none" aria-hidden="true">
+      <div class="absolute -top-20 -right-20 w-80 h-80 bg-white/5 rounded-full blur-3xl"></div>
+      <div class="absolute -bottom-20 -left-20 w-80 h-80 bg-white/5 rounded-full blur-3xl"></div>
+    </div>
+    <div class="relative max-w-2xl mx-auto px-6 text-center">
+      <h2 id="cta-heading" class="text-3xl lg:text-4xl font-extrabold text-white mb-4 leading-tight">
+        Ready to grow your business?
+      </h2>
+      <p class="text-blue-200 mb-8 text-lg">Join AlMarket today — it's free to start, no credit card required.</p>
+      <div class="flex flex-wrap gap-3 justify-center">
+        @if (authService.isAuthenticated()) {
+          <a pButton routerLink="/dashboard" label="Go to Dashboard" severity="contrast" size="large"></a>
+          <a pButton href="#pricing" label="View pricing" severity="secondary" [outlined]="true" size="large"
+            class="!border-white/30 !text-white hover:!bg-white/10"></a>
+        } @else {
+          <a pButton routerLink="/login" label="Get started for free" severity="contrast" size="large"></a>
+          <a pButton href="#pricing" label="View pricing" severity="secondary" [outlined]="true" size="large"
+            class="!border-white/30 !text-white hover:!bg-white/10"></a>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════ FOOTER -->
+  <footer class="bg-slate-950 text-slate-400 pt-14 pb-8">
+    <div class="max-w-6xl mx-auto px-6">
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
+        <!-- Brand column -->
+        <div class="lg:col-span-2">
+          <div class="flex items-center gap-2.5 mb-4">
+            <div class="w-8 h-8 rounded-lg bg-primary flex items-center justify-center" aria-hidden="true">
+              <svg class="w-4 h-4 text-white" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M3 3h18a1 1 0 011 1v16a1 1 0 01-1 1H3a1 1 0 01-1-1V4a1 1 0 011-1zm9 12l6-6H6l6 6z"/>
+              </svg>
+            </div>
+            <span class="font-bold text-white text-lg">AlMarket</span>
+          </div>
+          <p class="text-sm leading-relaxed max-w-xs">
+            A modern inventory and sales platform built for Algerian businesses of all sizes.
+          </p>
+        </div>
+
+        <!-- Product links -->
+        <div>
+          <p class="text-white font-semibold text-sm mb-4">Product</p>
+          <ul class="flex flex-col gap-2.5 text-sm">
+            <li><a href="#features" class="hover:text-white transition-colors">Features</a></li>
+            <li><a href="#pricing" class="hover:text-white transition-colors">Pricing</a></li>
+            <li><a href="#how-it-works" class="hover:text-white transition-colors">How it works</a></li>
+            <li><a href="#faq" class="hover:text-white transition-colors">FAQ</a></li>
+          </ul>
+        </div>
+
+        <!-- Account links -->
+        <div>
+          <p class="text-white font-semibold text-sm mb-4">Account</p>
+          <ul class="flex flex-col gap-2.5 text-sm">
+            @if (authService.isAuthenticated()) {
+              <li><a routerLink="/dashboard" class="hover:text-white transition-colors">Dashboard</a></li>
+              <li><a routerLink="/profile" class="hover:text-white transition-colors">Profile</a></li>
+            } @else {
+              <li><a routerLink="/login" class="hover:text-white transition-colors">Sign in</a></li>
+              <li><a routerLink="/login" class="hover:text-white transition-colors">Get started</a></li>
+            }
+            <li><a routerLink="/forgot-password" class="hover:text-white transition-colors">Reset password</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="border-t border-white/10 pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
+        <span>© 2026 AlMarket. All rights reserved.</span>
+        <div class="flex gap-5">
+          <a href="#" class="hover:text-white transition-colors">Privacy Policy</a>
+          <a href="#" class="hover:text-white transition-colors">Terms of Service</a>
+        </div>
+      </div>
+
+    </div>
+  </footer>
+
+</div>

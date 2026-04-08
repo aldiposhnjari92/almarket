@@ -25,6 +25,16 @@ const angularApp = new AngularNodeAppEngine();
  */
 
 /**
+ * Allow Firebase Google sign-in popup to communicate with the opener window.
+ * The default COOP: same-origin breaks window.closed / window.close calls
+ * that Firebase Auth relies on to detect popup completion.
+ */
+app.use((_req, res, next) => {
+  res.setHeader('Cross-Origin-Opener-Policy', 'same-origin-allow-popups');
+  next();
+});
+
+/**
  * Serve static files from /browser
  */
 app.use(
